@@ -1,0 +1,33 @@
+import java.util.ArrayList;
+
+public class MyProgram
+{
+    public static void main(String[] args)
+    {
+       int steps = 0;
+       int currentPos = 0;
+       String input = "gbvbgrrrbvvrggrrrrborrbgooboooooborgbbborgbrvoobrovbobbrvobvvbvbvobrbbrrvrobrvrborbbvrrgvvvgrrbvbrbvoobrbbgrvrrbbrrrrobbvbbbbvgbrvrgbrobbvrbbrrrrbrvbrbbrogbbbvrbrvbgrrrgrobrgrrvvbvrbbrobobroobovrrggorbrbobbbrgbvbrrrbrrrvgbrvbggbrbrrorbrbbbbrbbvgrobooborvrbogbrvovbgvvbbbbvbbrrbbbgvbggobrgoobbovbbrrgrvvrroobbgbvbrovbgvvbbrrovbrvrgrrbbroboobbogbrgbobvrrbbrrrrbbrvbogvobbvbgvbborvorborrrrbvrrborbbbgbbvobobobvbvgrrbbgvroogbbovvrvoooogrgrbbgbrbgggbrorbrorrbbovbvbrrbgrbrgobboobgororboorbrvrobvgbrbbvorbgbrrgbgvvrobrrrgbvrrbvogbvoobbvbobvvobgvrbbbobovrbvbgrrbbborrrrgorrrvogrrobrgvrbbobbgbgbrrrrvvggoborrbbrrgbbbrvbbbobrrbgovbgbrgrbrobvorbovbgobrvgbbvorrvobbgvbrrogggrrbggbbbrbobbvorbborrvrgbgbbgobbogbbrrvbrrbrbbogrbvoobrrbbbrorbbbgobrgobogbrgboroogrgorrbbbggbroorrbggbrrorrvbgvrbbbrobbbrbbgrbbvrrgrbbvrborobgrobrovgggrbboorrvrvrrrvoogbobbogrrrorrrbvrboorvgbbrbrboroorrggorovvvobbgorrrbbbgbrbvbrooorbbgrbvooorvbvovo";
+       
+        ArrayList<String> colors = new ArrayList<String>();
+        colors.add("r");//0
+        colors.add("o");//1
+        colors.add("y");//2
+        colors.add("g");//3
+        colors.add("b");//4
+        colors.add("v");//5
+        for (int i = 0; i < input.length(); i++ ){
+            String target = input.substring(i, i+1);
+            int targetPos = colors.indexOf(target);
+            
+            if (targetPos > currentPos) {
+                steps += (targetPos - currentPos);
+            } else if (currentPos > targetPos) {
+                steps += (6 - currentPos) + targetPos;
+            } else {
+                steps += 6;
+            }
+            currentPos = targetPos;
+        }
+         System.out.println(steps);
+    }
+}
