@@ -1,0 +1,67 @@
+import java.util.ArrayList;
+
+public class MyProgram
+{
+    public static void main(String[] args)
+    {
+        int steps = 0;
+        int currentPos = 0;
+        String input = "gbvbgrrrbvvrggrrrrborrbgooboooooborgbbborgbrvoobrovbobbrvobvvbvbvobrbbrrvrobrvrborbbvrrgvvvgrrbvbrbvoobrbbgrvrrbbrrrrobbvbbbbvgbrvrgbrobbvrbbrrrrbrvbrbbrogbbbvrbrvbgrrrgrobrgrrvvbvrbbrobobroobovrrggorbrbobbbrgbvbrrrbrrrvgbrvbggbrbrrorbrbbbbrbbvgrobooborvrbogbrvovbgvvbbbbvbbrrbbbgvbggobrgoobbovbbrrgrvvrroobbgbvbrovbgvvbbrrovbrvrgrrbbroboobbogbrgbobvrrbbrrrrbbrvbogvobbvbgvbborvorborrrrbvrrborbbbgbbvobobobvbvgrrbbgvroogbbovvrvoooogrgrbbgbrbgggbrorbrorrbbovbvbrrbgrbrgobboobgororboorbrvrobvgbrbbvorbgbrrgbgvvrobrrrgbvrrbvogbvoobbvbobvvobgvrbbbobovrbvbgrrbbborrrrgorrrvogrrobrgvrbbobbgbgbrrrrvvggoborrbbrrgbbbrvbbbobrrbgovbgbrgrbrobvorbovbgobrvgbbvorrvobbgvbrrogggrrbggbbbrbobbvorbborrvrgbgbbgobbogbbrrvbrrbrbbogrbvoobrrbbbrorbbbgobrgobogbrgboroogrgorrbbbggbroorrbggbrrorrvbgvrbbbrobbbrbbgrbbvrrgrbbvrborobgrobrovgggrbboorrvrvrrrvoogbobbogrrrorrrbvrboorvgbbrbrboroorrggorovvvobbgorrrbbbgbrbvbrooorbbgrbvooorvbvovo";
+        int answer = ((6 * 907) + (5 * 5));
+        System.out.println(answer);
+        ArrayList<String> colors = new ArrayList<String>();
+        colors.add("r");//0
+        colors.add("o");//1
+        colors.add("y");//2
+        colors.add("g");//3
+        colors.add("b");//4
+        colors.add("v");//5
+
+        ArrayList<String> remaining = new ArrayList<String>();
+        
+        for (int i = 0; i < input.length(); i++)
+        {
+            remaining.add(input.substring(i, i + 1));
+        }
+        
+        for (int i = 0; i < input.length(); i++)
+        {
+            int bestIndex = -1;
+            int bestTargetPos = -1;
+            int bestSteps = -1;
+
+            for (int j = 0; j < remaining.size(); j++)
+            {
+                String candidate = remaining.get(j);
+                int targetPos = colors.indexOf(candidate);
+                int moveSteps = 0;
+
+                if (targetPos > currentPos)
+                {
+                    moveSteps = (targetPos - currentPos);
+                }
+                else if (currentPos > targetPos)
+                {
+                    moveSteps = (6 - currentPos) + targetPos;
+                }
+                else
+                {
+                    moveSteps = 6;
+                }
+
+                if (moveSteps > bestSteps)
+                {
+                    bestSteps = moveSteps;
+                    bestTargetPos = targetPos;
+                    bestIndex = j;
+                }
+            }
+
+            steps += bestSteps;
+            currentPos = bestTargetPos;
+            remaining.remove(bestIndex);
+        }
+
+        System.out.println(steps);
+    }
+}
